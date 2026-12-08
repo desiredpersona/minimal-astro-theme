@@ -67,6 +67,12 @@ Next to each date you'll see an estimate like "3 min read", worked out from the 
 export const SHOW_READING_TIME = false;
 ```
 
+To change the wording, edit `READING_TIME_FORMAT` in the same file. `{minutes}` is replaced by the number, so this gives "3 minute read":
+
+```js
+export const READING_TIME_FORMAT = '{minutes} minute read';
+```
+
 ### Write a post
 
 Every markdown file in `src/content/blog/` becomes a post, and the filename becomes the URL. The full steps are in [How to add a post](/blog/how-to-add-a-post/). The one trick worth knowing right away: add `draft: true` to a post's frontmatter and it disappears from the site until you remove it.

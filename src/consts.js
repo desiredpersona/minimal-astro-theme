@@ -15,6 +15,10 @@ export const ORDINAL_DATES = true;
 // Show an estimated reading time ("3 min read") next to each post's date.
 export const SHOW_READING_TIME = true;
 
+// How the reading time is worded. {minutes} is replaced by the number.
+// For example '{minutes} minute read' gives "3 minute read".
+export const READING_TIME_FORMAT = '{minutes} min read';
+
 // Show a short excerpt under each post title on the homepage. Uses the
 // post's `description` frontmatter if set, otherwise its first paragraph.
 export const SHOW_EXCERPTS = true;
