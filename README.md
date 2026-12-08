@@ -28,6 +28,7 @@ All in [`src/consts.js`](src/consts.js):
 | `DATE_LOCALE` | `'en-US'` | Date format: `'en-US'` → "August 1st, 2026", `'en-GB'` → "1st August 2026" |
 | `ORDINAL_DATES` | `true` | Add "st", "nd", "rd" or "th" to the day; `false` gives "August 1, 2026" |
 | `SHOW_READING_TIME` | `true` | Show "3 min read" next to each post's date |
+| `READING_TIME_FORMAT` | `'{minutes} min read'` | Wording of the reading time; `{minutes}` is replaced by the number, e.g. `'{minutes} minute read'` |
 | `SHOW_EXCERPTS` | `true` | Show a short summary under each title on the homepage |
 | `SHOW_TAGS` | `true` | Show tags on posts and build tag pages at `/tags/`; `false` turns tags off |
 | `SOCIAL_IMAGE` | `'/og-image.png'` | Default image for X / social link previews |
