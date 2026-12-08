@@ -99,7 +99,7 @@ hr {
 /* Post pages */
 
 .post-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 /* Nav links above the post title, with the divider underneath */
@@ -125,14 +125,60 @@ hr {
 }
 
 article h1 {
-  margin: 0 0 0.5rem;
-  font-size: 1.875rem;
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.post-meta .post-date {
-  font-size: 0.75rem;
+/* Dates on the left, reading time pushed to the right edge */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.post-meta p {
+  margin: 0;
+}
+
+/* Published and updated read as two points in time, joined by a short rule */
+.post-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.post-timeline time {
+  color: var(--text-secondary);
+}
+
+.post-timeline-rule {
+  width: 1.5rem;
+  border-top: 1px solid var(--muted);
+  opacity: 0.5;
+}
+
+.post-meta .post-reading-time {
+  margin-left: auto;
+}
+
+/* On phones the right edge is too far from the dates: keep everything on the left */
+@media (max-width: 30rem) {
+  article h1 {
+    font-size: 1.875rem;
+  }
+
+  .post-meta .post-reading-time {
+    margin-left: 0;
+  }
 }
 
 /* Markdown content */
