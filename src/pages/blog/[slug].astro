@@ -38,15 +38,18 @@ const tags = SHOW_TAGS ? groupByTag([post]) : [];
       <Nav />
       <h1>{post.data.title}</h1>
       <div class="post-meta">
-        <span class="post-date">
+        <p class="post-timeline">
           <time datetime={date.toISOString()}>{formatDate(date)}</time>
-          {SHOW_READING_TIME && ` · ${readingTime(post.body)}`}
-        </span>
-        {updated && (
-          <span class="post-date">
-            Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-          </span>
-        )}
+          {updated && (
+            <>
+              <span class="post-timeline-rule" aria-hidden="true" />
+              <span>
+                Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </span>
+            </>
+          )}
+        </p>
+        {SHOW_READING_TIME && <p class="post-reading-time">{readingTime(post.body)}</p>}
       </div>
     </header>
     <Content />
