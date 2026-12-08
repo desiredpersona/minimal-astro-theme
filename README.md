@@ -76,6 +76,7 @@ src/
     ├── blog/[slug].astro  # renders each post
     ├── tags/              # list of all tags, and a page per tag
     ├── rss.xml.js         # RSS feed at /rss.xml
+    ├── robots.txt.js      # crawler rules and sitemap link at /robots.txt
     └── 404.astro          # not-found page
 ```
 
