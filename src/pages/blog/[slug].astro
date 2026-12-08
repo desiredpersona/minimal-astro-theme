@@ -40,14 +40,13 @@ const tags = SHOW_TAGS ? groupByTag([post]) : [];
       <div class="post-meta">
         <span class="post-date">
           <time datetime={date.toISOString()}>{formatDate(date)}</time>
-          {updated && (
-            <>
-              {' · Updated '}
-              <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-            </>
-          )}
           {SHOW_READING_TIME && ` · ${readingTime(post.body)}`}
         </span>
+        {updated && (
+          <span class="post-date">
+            Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </span>
+        )}
       </div>
     </header>
     <Content />
