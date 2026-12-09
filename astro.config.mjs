@@ -2,20 +2,22 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
-import { postLastModified } from './src/utils/postLastModified.js';
 
-const lastModified = postLastModified();
-
-// True when a built page asks search engines not to list it (see `noindex`
-// in BaseLayout.astro). The sitemap is written after the pages are built,
-// so this reads the page's finished HTML in dist/.
-function isNoindex(url) {
+// The sitemap is written after the pages are built, so it can read each
+// page's finished HTML in dist/ and use the tags BaseLayout.astro put in
+// its <head>. Returns '' for a page that has no HTML file.
+function builtPage(url) {
   const file = new URL(`./dist${new URL(url).pathname}index.html`, import.meta.url);
   try {
-    return readFileSync(file, 'utf8').includes('<meta name="robots" content="noindex');
+    return readFileSync(file, 'utf8');
   } catch {
-    return false;
+    return '';
   }
+}
+
+// The value of a <meta property="..."> tag in a page's HTML
+function metaProperty(html, property) {
+  return html.match(new RegExp(`<meta property="${property}" content="([^"]+)"`))?.[1];
 }
 
 // https://astro.build/config
@@ -25,11 +27,16 @@ export default defineConfig({
   integrations: [
     sitemap({
       serialize(item) {
-        // Leave out pages that search engines are asked to skip
-        if (isNoindex(item.url)) return undefined;
-        // Add each post's `updated` (or publish) date
-        const date = lastModified[new URL(item.url).pathname];
-        if (date) item.lastmod = date.toISOString();
+        const html = builtPage(item.url);
+        // Leave out pages that search engines are asked to skip (see `noindex`
+        // in BaseLayout.astro)
+        if (html.includes('<meta name="robots" content="noindex')) return undefined;
+        // Give each post its `updated` date, or its publish date if it has none,
+        // so search engines know when to read it again
+        const date =
+          metaProperty(html, 'article:modified_time') ??
+          metaProperty(html, 'article:published_time');
+        if (date) item.lastmod = date;
         return item;
       },
     }),
@@ -44,8 +51,5 @@ export default defineConfig({
     shikiConfig: {
       theme: 'github-light',
     },
-  },
-  experimental: {
-    incrementalBuild: true,
   },
 });
