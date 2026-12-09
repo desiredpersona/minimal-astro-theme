@@ -16,10 +16,11 @@
   box-sizing: border-box;
 }
 
+/* No font-size here: the browser's default (usually 16px) is used, so readers
+   who set a larger text size in their browser get it, and every rem scales. */
 html {
   font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -34,6 +35,8 @@ main {
   max-width: 48rem;
   margin: 0 auto;
   padding: 4rem 1rem 2rem;
+  /* Long words and URLs wrap instead of pushing the page sideways on phones */
+  overflow-wrap: break-word;
 }
 
 a {
