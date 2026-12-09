@@ -36,7 +36,7 @@ All in [`src/consts.js`](src/consts.js):
 
 ## Writing posts
 
-Create a markdown file in `src/content/blog/`. The filename becomes the URL (`my-post.md` → `/blog/my-post/`):
+Create a markdown file in `src/content/blog/`. The filename becomes the URL (`my-post.md` → `/blog/my-post/`), and folders become part of it (`2026/my-post.md` → `/blog/2026/my-post/`):
 
 ```markdown
 ---
@@ -71,10 +71,12 @@ src/
 ├── layouts/
 │   └── BaseLayout.astro   # <head>, page column, footer
 ├── components/
-│   └── PostList.astro     # the date + title list on the homepage
+│   ├── Nav.astro          # the links above the title on post and tag pages
+│   └── PostList.astro     # the date + title list on the homepage and tag pages
+├── utils/                 # small helpers: dates, reading time, excerpts, tags
 └── pages/
     ├── index.astro        # homepage
-    ├── blog/[slug].astro  # renders each post
+    ├── blog/[...slug].astro  # renders each post
     ├── tags/              # list of all tags, and a page per tag
     ├── rss.xml.js         # RSS feed at /rss.xml
     └── 404.astro          # not-found page
