@@ -13,8 +13,6 @@ export async function GET(context) {
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
-      // A short summary feed readers show under the title, the same text as
-      // the post's link previews
       description: post.data.description ?? excerpt(post.body),
       link: `/blog/${post.id}/`,
       // Feed readers can show tags as categories
