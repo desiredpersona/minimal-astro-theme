@@ -15,9 +15,17 @@ export function excerpt(body, maxLength = 160) {
   if (!paragraph) return '';
 
   const text = paragraph
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`~>]/g, '')
-    .replace(/\s+/g, ' ');
+    // Drop images and footnote markers like [^1]
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[\^[^\]]+\]/g, '')
+    // Keep only the words of links: [text](url) and [text][ref]
+    .replace(/\[([^\]]+)\](?:\([^)]*\)|\[[^\]]*\])/g, '$1')
+    // Drop formatting marks. Underscores go only at the edges of words, so
+    // _italic_ loses them but snake_case keeps its own.
+    .replace(/[*`~>]/g, '')
+    .replace(/\b_+|_+\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
   if (text.length <= maxLength) return text;
 

@@ -203,7 +203,7 @@ Code blocks are coloured by a syntax theme set in `astro.config.mjs` under `shik
 
 Feel free to write comments and leave blank lines in `global.css` to keep it readable. None of it reaches your visitors. When you run `npm run dev`, Astro serves the file exactly as you wrote it so you can read and debug it in the browser. When you run `npm run build`, Astro automatically minifies it: comments are stripped, whitespace is removed, and values are shortened (`#ffffff` becomes `#fff`). Because the result is so small, it's inlined straight into each page's `<head>`, so the browser never makes a separate request for it.
 
-For this theme, that turns a 3.5 KB readable source file into roughly 900 bytes over the wire. There's nothing to configure; it happens on every build.
+For this theme, that turns a 6.5 KB readable source file into about 4 KB of minified CSS, which most hosts compress to roughly 1.3 KB over the wire. There's nothing to configure; it happens on every build.
 
 ## Part 2: Markdown reference
 
